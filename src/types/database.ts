@@ -95,7 +95,7 @@ export type Database = {
           peso_tm?: number | null
           puerto_id: string
           seguro_carga?: boolean | null
-          sobrepeso?: boolean | null
+          sobrepeso?: never
           tarifa_referencia?: number | null
           tipo_contenedor: Database["public"]["Enums"]["contenedor_tipo"]
           tipo_operacion: Database["public"]["Enums"]["operacion_tipo"]
@@ -120,7 +120,7 @@ export type Database = {
           peso_tm?: number | null
           puerto_id?: string
           seguro_carga?: boolean | null
-          sobrepeso?: boolean | null
+          sobrepeso?: never
           tarifa_referencia?: number | null
           tipo_contenedor?: Database["public"]["Enums"]["contenedor_tipo"]
           tipo_operacion?: Database["public"]["Enums"]["operacion_tipo"]
