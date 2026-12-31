@@ -37,16 +37,14 @@ export async function publishCarga(formData: FormData) {
     return { error: "Completa todos los campos obligatorios" };
   }
 
-  // Umbral legal de sobrepeso: 21 TM de carga neta (Acuerdo Gubernativo 379-2010)
-  const sobrepeso = peso_tm != null && peso_tm > 21;
-
+  // `sobrepeso` es una columna generada en la base (peso_tm > 21, Acuerdo
+  // Gubernativo 379-2010): Postgres rechaza el insert/update si se envía.
   const { error } = await supabase.from("cargas").insert({
     cliente_empresa_id: profile.empresa_id,
     tipo_operacion,
     puerto_id,
     tipo_contenedor,
     peso_tm,
-    sobrepeso,
     naviera,
     destino_direccion,
     fecha_disponible,
@@ -205,7 +203,6 @@ export async function updateCarga(cargaId: string, formData: FormData) {
     .from("cargas")
     .update({
       peso_tm,
-      sobrepeso: peso_tm != null && peso_tm > 21,
       tarifa_referencia,
       destino_direccion,
       fecha_disponible,
